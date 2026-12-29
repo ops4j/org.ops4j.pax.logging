@@ -58,6 +58,7 @@ import static org.ops4j.pax.exam.CoreOptions.frameworkStartLevel;
 import static org.ops4j.pax.exam.CoreOptions.junitBundles;
 import static org.ops4j.pax.exam.CoreOptions.linkBundle;
 import static org.ops4j.pax.exam.CoreOptions.mavenBundle;
+import static org.ops4j.pax.exam.CoreOptions.systemProperty;
 import static org.ops4j.pax.exam.CoreOptions.systemTimeout;
 import static org.ops4j.pax.exam.CoreOptions.url;
 import static org.ops4j.pax.exam.CoreOptions.workingDirectory;
@@ -98,6 +99,9 @@ public class AbstractControlledIntegrationTestBase {
     protected Option[] baseConfigure() {
         LOG_DIR.mkdirs();
 
+        String localRepository = System.getProperty("localRepositoryForResolution");
+        File localRepositoryDir = new File(localRepository);
+
         Option[] options = new Option[] {
                 // basic options
                 bootDelegationPackage("com.sun.*"),
@@ -127,6 +131,8 @@ public class AbstractControlledIntegrationTestBase {
                 linkBundle("org.apache.servicemix.bundles.javax-inject").startLevel(START_LEVEL_SYSTEM_BUNDLES),
 
                 junitBundles(),
+
+                systemProperty("org.ops4j.pax.url.mvn.defaultRepositories").value(localRepositoryDir.toURI().toString())
         };
         return options;
     }

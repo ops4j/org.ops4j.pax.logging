@@ -19,4 +19,4 @@
 
 File surefireReport = new File(basedir, "target/surefire-reports/org.ops4j.pax.logging.test.slf4j.Slf4JApiTest.txt")
 File surefireOutput = new File(basedir, "target/surefire-reports/org.ops4j.pax.logging.test.slf4j.Slf4JApiTest-output.txt")
-assert surefireReport.isFile() && !surefireOutput.isFile()
+assert surefireReport.isFile() && (!surefireOutput.isFile() || java.nio.file.Files.readAllBytes(surefireOutput.toPath()).length == 0)

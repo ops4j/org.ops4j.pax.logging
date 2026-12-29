@@ -58,6 +58,7 @@
                         <pax.exam.configuration>file:./src/test/resources/controlled-exam.properties</pax.exam.configuration>
                         <version.org.slf4j>${version.org.slf4j}</version.org.slf4j>
                         <version.pax-logging>${project.version}</version.pax-logging>
+                        <localRepositoryForResolution>${settings.localRepository}</localRepositoryForResolution>
                     </systemPropertyVariables>
                     <redirectTestOutputToFile>true</redirectTestOutputToFile>
                     <runOrder>alphabetical</runOrder>
@@ -159,6 +160,11 @@
         <dependency>
             <groupId>org.ops4j.pax.exam</groupId>
             <artifactId>pax-exam-extender-service</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.ops4j.base</groupId>
+            <artifactId>ops4j-base</artifactId>
             <scope>test</scope>
         </dependency>
 
