@@ -29,7 +29,10 @@ Private-Package: \
  org.ops4j.pax.logging.internal, \
  org.ops4j.pax.logging.jbosslogging, \
  org.ops4j.pax.logging.spi.support, \
- org.apache.logging.log4j.internal
+ org.apache.logging.log4j.internal, \
+ org.apache.logging.log4j.internal.map, \
+ org.apache.logging.log4j.simple.internal, \
+ org.apache.logging.log4j.util.internal
 
 Export-Package: \
  org.slf4j; version=${version.org.slf4j}; provider=paxlogging, \
